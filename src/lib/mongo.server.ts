@@ -3,7 +3,7 @@ import { attachDatabasePool } from '@vercel/functions';
 import { MONGODB_URI } from '$app/env/private';
 
 // One shared client for the whole server, reused across requests.
-const client = new MongoClient(MONGODB_URI);
+export const client = new MongoClient(MONGODB_URI);
 
 // On Vercel, lets idle connections close cleanly when a function is suspended.
 attachDatabasePool(client);

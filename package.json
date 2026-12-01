@@ -42,6 +42,7 @@
 	},
 	"dependencies": {
 		"@vercel/functions": "^3.12.0",
+		"better-auth": "^1.7.29",
 		"mongodb": "^7.9.1"
 	}
 }

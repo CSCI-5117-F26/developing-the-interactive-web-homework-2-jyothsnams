@@ -14,10 +14,8 @@ export const auth = betterAuth({
 	secret: BETTER_AUTH_SECRET,
 	baseURL: BETTER_AUTH_URL,
 
-	// Users and sessions are stored in MongoDB (collections: user, session, account)
 	database: mongodbAdapter(db, { client }),
 
-	// Single sign-on with GitHub
 	socialProviders: {
 		github: {
 			clientId: GITHUB_CLIENT_ID,
@@ -25,6 +23,5 @@ export const auth = betterAuth({
 		}
 	},
 
-	// Lets Better Auth set cookies from SvelteKit (must be the last plugin)
 	plugins: [sveltekitCookies(getRequestEvent)]
 });

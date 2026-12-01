@@ -8,4 +8,4 @@
 	}
 </script>
 
-<button onclick={logOut}>Log out</button>
+<button class="logout" onclick={logOut}>Logout</button>

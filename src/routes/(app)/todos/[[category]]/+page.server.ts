@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { markDone, todos, toPlain } from '#lib/server/todo.ts';
+import { markDone, todos, toPlain } from '#lib/server/todos.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	const list = await todos

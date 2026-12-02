@@ -1,4 +1,4 @@
-import type { auth } from '#lib/auth.server.ts';
+import type { auth } from '#lib/server/auth.ts';
 
 type SessionData = typeof auth.$Infer.Session;
 

@@ -2,7 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { svelteKitHandler } from 'better-auth/svelte-kit';
 import { building } from '$app/env';
-import { auth } from '#lib/auth.server.ts';
+import { auth } from '#lib/server/auth.ts';
 
 const protectedPaths = ['/todos', '/done', '/todo'];
 

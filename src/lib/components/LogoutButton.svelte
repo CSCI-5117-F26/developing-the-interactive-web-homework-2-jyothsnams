@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { authClient } from '#lib/auth-client.ts';
 	import { goto } from '$app/navigation';
+	import { authClient } from '#lib/auth-client.ts';
 
 	async function logOut() {
 		await authClient.signOut();
@@ -8,4 +8,4 @@
 	}
 </script>
 
-<button class="logout" onclick={logOut}>Logout</button>
+<button class="pure-menu-link logout" onclick={logOut}>Logout</button>

@@ -13,7 +13,7 @@
 	<h1>BrainDump</h1>
 	<p>Get it out of your head. Sort it out later.</p>
 
-	<button class="btn btn-primary" onclick={signIn} disabled={loading}>
+	<button class="pure-button pure-button-primary" onclick={signIn} disabled={loading}>
 		{loading ? 'Redirecting...' : 'Sign in with GitHub'}
 	</button>
 </section>

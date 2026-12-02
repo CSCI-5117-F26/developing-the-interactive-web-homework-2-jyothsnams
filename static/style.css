@@ -1,21 +1,27 @@
+/*
+  BrainDump styles.
+  pure-min.css is loaded first (see app.html); this file sets the colors
+  and adds the pieces Pure doesn't have.
+*/
+
 :root {
-	--green-900: #0f4434; /* sidebar, primary buttons */
-	--green-800: #175a45; /* hover */
-	--green-700: #1f6b52; /* links */
-	--green-100: #e4f2ea; /* active nav item, light badges */
-	--bg: #f5f7f6; /* page background */
-	--surface: #ffffff; /* cards */
+	--green-900: #0f4434;
+	--green-800: #175a45;
+	--green-700: #1f6b52;
+	--green-100: #e4f2ea;
+	--bg: #f5f7f6;
+	--surface: #fff;
 	--border: #e2e8e5;
 	--text: #14231e;
 	--muted: #5b6b66;
 	--danger: #b4232f;
 	--radius: 8px;
-	--shadow: 0 1px 2px rgba(16, 40, 32, 0.06);
 }
 
 * {
 	box-sizing: border-box;
 }
+
 body {
 	margin: 0;
 	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -23,338 +29,391 @@ body {
 	color: var(--text);
 	line-height: 1.5;
 }
+
 h1 {
 	font-size: 2rem;
 	margin: 0;
 	letter-spacing: -0.02em;
 }
+
 a {
 	color: var(--green-700);
 	text-decoration: none;
 }
+
 a:hover {
 	text-decoration: underline;
 }
+
+/* ---------- layout ---------- */
 
 .app-shell {
 	display: flex;
 	min-height: 100vh;
 }
+
+.main {
+	flex: 1;
+	max-width: 900px;
+	padding: 2.5rem 3rem;
+}
+
+/* ---------- sidebar (uses pure-menu) ---------- */
+
 .sidebar {
 	width: 220px;
 	flex-shrink: 0;
-	background: var(--green-900);
-	color: #fff;
+	display: flex;
+	flex-direction: column;
 	padding: 1.5rem 1rem;
-	display: flex;
-	flex-direction: column;
+	background: var(--green-900);
 }
+
 .sidebar .brand {
+	margin: 0 0.75rem 2rem;
+	font-size: 1.15rem;
 	font-weight: 700;
-	font-size: 1.1rem;
 	color: #fff;
-	margin: 0 0.5rem 2rem;
 }
-.sidebar nav {
-	display: flex;
-	flex-direction: column;
-	gap: 0.25rem;
-}
-.sidebar nav a,
-.sidebar .logout {
-	color: #e6f0ec;
-	padding: 0.55rem 0.75rem;
-	border-radius: var(--radius);
-}
-.sidebar nav a:hover {
-	background: var(--green-800);
+
+.sidebar .brand:hover {
 	text-decoration: none;
 }
-.sidebar nav a.active {
+
+.sidebar .pure-menu-item {
+	margin-bottom: 0.25rem;
+}
+
+.sidebar .pure-menu-link {
+	padding: 0.55rem 0.75rem;
+	border-radius: var(--radius);
+	color: #e6f0ec;
+}
+
+.sidebar .pure-menu-link:hover,
+.sidebar .pure-menu-link:focus,
+.sidebar .pure-menu-selected > .pure-menu-link {
 	background: var(--green-800);
 	color: #fff;
+	text-decoration: none;
+}
+
+.sidebar .pure-menu-selected > .pure-menu-link {
 	font-weight: 600;
 }
+
 .sidebar hr {
+	margin: 1.5rem 0.5rem;
 	border: none;
 	border-top: 1px solid rgba(255, 255, 255, 0.15);
-	margin: 1.5rem 0.5rem;
 }
+
+/* the logout <button> looks like the other menu links */
 .sidebar .logout {
-	background: none;
+	width: 100%;
 	border: none;
+	background: none;
 	font: inherit;
 	text-align: left;
 	cursor: pointer;
 }
-.sidebar .logout:hover {
-	background: var(--green-800);
-}
-.main {
-	flex: 1;
-	padding: 2.5rem 3rem;
-	max-width: 900px;
-}
+
+/* ---------- headings ---------- */
 
 .page-header {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
+	gap: 1rem;
 	margin-bottom: 1.5rem;
 }
+
 .subtitle {
-	color: var(--muted);
 	margin: 0.25rem 0 0;
+	color: var(--muted);
 }
 
-.btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-	padding: 0.6rem 1.2rem;
+/* ---------- buttons (pure-button) ---------- */
+
+.pure-button {
 	border-radius: var(--radius);
-	border: 1px solid var(--green-900);
-	font: inherit;
 	font-weight: 600;
-	cursor: pointer;
-	text-decoration: none;
 }
-.btn:hover {
-	text-decoration: none;
-}
-.btn-primary {
+
+.pure-button-primary {
 	background: var(--green-900);
-	color: #fff;
 }
-.btn-primary:hover {
-	background: var(--green-800);
-}
-.btn-outline {
+
+.button-outline {
+	border: 1px solid var(--green-900);
 	background: var(--surface);
 	color: var(--green-900);
 }
-.btn-outline:hover {
-	background: var(--green-100);
+
+.button-danger {
+	border: 1px solid var(--danger);
+	background: var(--surface);
+	color: var(--danger);
 }
-.btn-small {
-	padding: 0.35rem 0.75rem;
+
+.button-small {
 	font-size: 0.85rem;
 }
-.btn:disabled {
-	opacity: 0.6;
-	cursor: default;
-}
 
-.tabs {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 1.5rem;
-	border-bottom: 1px solid var(--border);
-	margin-bottom: 1.25rem;
-}
-.tabs a {
-	color: var(--text);
-	padding: 0.5rem 0.15rem;
-	border-bottom: 2px solid transparent;
-	margin-bottom: -1px;
-}
-.tabs a:hover {
-	text-decoration: none;
-	color: var(--green-700);
-}
-.tabs a.active {
-	border-bottom-color: var(--green-900);
-	font-weight: 600;
-}
+/* ---------- forms (pure-form) ---------- */
 
-input[type='text'],
-textarea,
-select {
-	font: inherit;
-	color: var(--text);
-	background: var(--surface);
+.pure-form input[type='text'],
+.pure-form textarea,
+.pure-form select {
+	padding: 0.6rem 0.8rem;
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
-	padding: 0.6rem 0.8rem;
+	box-shadow: none;
+	color: var(--text);
 }
-input[type='text']:focus,
-textarea:focus,
-select:focus {
-	outline: 2px solid var(--green-100);
+
+.pure-form input[type='text']:focus,
+.pure-form textarea:focus,
+.pure-form select:focus {
 	border-color: var(--green-700);
+	outline: 2px solid var(--green-100);
 }
+
 .add-row {
 	display: flex;
 	gap: 0.75rem;
 	margin-bottom: 1.25rem;
 }
-.add-row input {
+
+.add-row input[type='text'] {
 	flex: 1;
 }
+
 .error {
-	color: var(--danger);
 	margin: -0.5rem 0 1rem;
+	color: var(--danger);
 }
 
+/* ---------- category tabs (pure-menu-horizontal) ---------- */
+
+.tabs {
+	margin-bottom: 1.25rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.tabs .pure-menu-link {
+	margin-right: 1.5rem;
+	margin-bottom: -1px;
+	padding: 0.5rem 0.15rem;
+	border-bottom: 2px solid transparent;
+	color: var(--text);
+}
+
+.tabs .pure-menu-link:hover,
+.tabs .pure-menu-link:focus {
+	background: none;
+	color: var(--green-700);
+	text-decoration: none;
+}
+
+.tabs .pure-menu-selected > .pure-menu-link {
+	border-bottom-color: var(--green-900);
+	font-weight: 600;
+}
+
+/* ---------- task list ---------- */
+
 .task-list {
-	list-style: none;
 	margin: 0 0 1rem;
 	padding: 0;
+	list-style: none;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
-	box-shadow: var(--shadow);
 }
+
 .task-item {
 	display: flex;
 	align-items: center;
 	gap: 0.9rem;
 	padding: 0.75rem 1rem;
 }
+
 .task-item + .task-item {
 	border-top: 1px solid var(--border);
 }
+
 .task-item form {
 	display: contents;
 }
 
+/* empty box = "mark as done" button */
 .task-check {
 	width: 20px;
 	height: 20px;
 	flex-shrink: 0;
+	padding: 0;
 	border: 1.5px solid #9aa8a3;
 	border-radius: 4px;
 	background: var(--surface);
 	cursor: pointer;
-	padding: 0;
 }
+
 .task-check:hover {
 	border-color: var(--green-700);
 	background: var(--green-100);
 }
 
+/* green circle = already done */
 .task-check.checked {
+	display: grid;
+	place-items: center;
 	border: none;
 	border-radius: 50%;
 	background: #5fb88a;
 	color: #fff;
 	font-size: 0.75rem;
-	display: grid;
-	place-items: center;
 	cursor: default;
 }
 
+/* long items get cut to one line with "..." */
 .task-text {
 	flex: 1;
 	min-width: 0;
-	white-space: nowrap;
 	overflow: hidden;
+	white-space: nowrap;
 	text-overflow: ellipsis;
 	color: var(--text);
 }
+
 .task-item.done .task-text {
+	color: var(--muted);
 	text-decoration: line-through;
-	color: var(--muted);
-}
-.empty {
-	color: var(--muted);
-	padding: 1rem 0;
 }
 
-.badge {
-	font-size: 0.75rem;
-	padding: 0.15rem 0.6rem;
-	border-radius: 999px;
-	white-space: nowrap;
-}
-.badge.c0 {
-	background: #e4f2ea;
-	color: #1d6b46;
-}
-.badge.c1 {
-	background: #fde6ea;
-	color: #a1323f;
-}
-.badge.c2 {
-	background: #e3eefa;
-	color: #2a5d8f;
-}
-.badge.c3 {
-	background: #fdf1dc;
-	color: #8a5a12;
+.empty {
+	padding: 1rem 0;
+	color: var(--muted);
 }
 
 .back-link {
 	display: inline-block;
 	margin-top: 0.5rem;
-	font-size: 0.95rem;
 }
 
+/* ---------- category badges ---------- */
+
+.badge {
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	white-space: nowrap;
+}
+
+.badge.c0 {
+	background: #e4f2ea;
+	color: #1d6b46;
+}
+
+.badge.c1 {
+	background: #fde6ea;
+	color: #a1323f;
+}
+
+.badge.c2 {
+	background: #e3eefa;
+	color: #2a5d8f;
+}
+
+.badge.c3 {
+	background: #fdf1dc;
+	color: #8a5a12;
+}
+
+/* ---------- splash page ---------- */
+
 .splash {
-	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	text-align: center;
 	gap: 1rem;
+	min-height: 100vh;
+	text-align: center;
 }
+
 .splash h1 {
 	font-size: 3rem;
 	color: var(--green-900);
 }
+
 .splash p {
-	color: var(--muted);
-	font-size: 1.25rem;
 	margin: 0 0 1rem;
+	font-size: 1.25rem;
+	color: var(--muted);
 }
+
+.splash .pure-button {
+	padding: 0.75rem 1.75rem;
+}
+
+/* ---------- edit page ---------- */
 
 .edit-form {
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
 }
+
 .edit-form textarea {
 	width: 100%;
 	min-height: 10rem;
 	resize: vertical;
 }
+
 .field-row {
 	display: flex;
 	align-items: center;
 	gap: 1rem;
 }
+
 .checkbox-label {
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
 	cursor: pointer;
 }
+
 .checkbox-label input {
 	width: 18px;
 	height: 18px;
 	accent-color: var(--green-900);
 }
+
 .button-row {
 	display: flex;
 	gap: 1rem;
 }
 
+/* ---------- 404 ---------- */
+
 .not-found {
-	text-align: center;
 	padding-top: 4rem;
+	text-align: center;
 }
+
 .not-found .code {
+	margin: 0;
 	font-size: 6rem;
 	font-weight: 800;
-	margin: 0;
 	line-height: 1;
 }
+
 .not-found h1 {
 	margin: 1rem 0 0.5rem;
 }
+
 .not-found p {
-	color: var(--muted);
 	margin-bottom: 2rem;
+	color: var(--muted);
 }

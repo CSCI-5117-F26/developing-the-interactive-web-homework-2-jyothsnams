@@ -9,9 +9,11 @@
 	}
 </script>
 
-<h1>BrainDump</h1>
-<p>Empty your head. Sort it out later.</p>
+<section class="splash">
+	<h1>BrainDump</h1>
+	<p>Get it out of your head. Sort it out later.</p>
 
-<button onclick={signIn} disabled={loading}>
-	{loading ? 'Redirecting…' : 'Sign in with GitHub'}
-</button>
+	<button class="btn btn-primary" onclick={signIn} disabled={loading}>
+		{loading ? 'Redirecting...' : 'Sign in with GitHub'}
+	</button>
+</section>

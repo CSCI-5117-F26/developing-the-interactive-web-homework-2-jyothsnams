@@ -8,8 +8,8 @@
 	<section class="not-found">
 		<p class="code">404</p>
 		<h1>Page Not Found</h1>
-		<p>The page you're looking for doesn't exist.</p>
-		<a class="pure-button pure-button-primary" href="/todos">Back to Tasks</a>
+		<p>This page doesn't exist. Try Agian</p>
+		<a class="pure-button pure-button-primary" href="/todos">Go Back to Tasks</a>
 	</section>
 {/snippet}
 

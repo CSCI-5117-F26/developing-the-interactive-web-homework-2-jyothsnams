@@ -13,7 +13,7 @@
 	<nav class="pure-menu">
 		<ul class="pure-menu-list">
 			<li class="pure-menu-item" class:pure-menu-selected={onTodos}>
-				<a class="pure-menu-link" href="/todos">All Tasks</a>
+				<a class="pure-menu-link" href="/todos">View All Tasks</a>
 			</li>
 			<li class="pure-menu-item" class:pure-menu-selected={onDone}>
 				<a class="pure-menu-link" href="/done">Completed</a>

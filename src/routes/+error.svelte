@@ -8,7 +8,7 @@
 {:else}
 	<section class="not-found">
 		<p class="code">{page.status}</p>
-		<h1>Something went wrong</h1>
+		<h1>Oops, Something went wrong</h1>
 		<p>{page.error?.message}</p>
 		<a class="pure-button pure-button-primary" href="/todos">Back to Tasks</a>
 	</section>

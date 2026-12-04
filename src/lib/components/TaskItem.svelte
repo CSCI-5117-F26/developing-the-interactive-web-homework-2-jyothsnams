@@ -2,7 +2,12 @@
 	import { enhance } from '$app/forms';
 
 	type Props = {
-		todo: { id: string; text: string; done: boolean };
+		todo: {
+			id: string;
+			text: string;
+			done: boolean;
+			category: { name: string; color: number } | null;
+		};
 	};
 
 	let { todo }: Props = $props();
@@ -19,4 +24,8 @@
 	{/if}
 
 	<a class="task-text" href="/todo/{todo.id}">{todo.text}</a>
+
+	{#if todo.category}
+		<span class="badge c{todo.category.color}">{todo.category.name}</span>
+	{/if}
 </li>

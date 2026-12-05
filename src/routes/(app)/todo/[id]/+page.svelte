@@ -18,6 +18,18 @@
 >
 	<textarea name="text" value={data.todo.text}></textarea>
 
+	<div class="field-row">
+		<label for="category">Category:</label>
+		<select id="category" name="categoryId">
+			<option value="" selected={!data.todo.categoryId}>No category</option>
+			{#each data.categories as category (category.id)}
+				<option value={category.id} selected={category.id === data.todo.categoryId}>
+					{category.name}
+				</option>
+			{/each}
+		</select>
+	</div>
+
 	<label class="checkbox-label">
 		<input type="checkbox" name="done" checked={data.todo.done} />
 		Mark as done

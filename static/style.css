@@ -172,6 +172,10 @@ a:hover {
 	color: var(--text);
 }
 
+.pure-form select {
+	height: auto;
+}
+
 .pure-form input[type='text']:focus,
 .pure-form textarea:focus,
 .pure-form select:focus {

@@ -20,6 +20,5 @@ export const auth = betterAuth({
 			clientSecret: GITHUB_CLIENT_SECRET
 		}
 	},
-	// has to stay last in the list
 	plugins: [sveltekitCookies(getRequestEvent)]
 });

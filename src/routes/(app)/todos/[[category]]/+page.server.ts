@@ -32,7 +32,6 @@ export const actions: Actions = {
 			return fail(400, { error: 'Type something first.' });
 		}
 
-		// on /todos/:category the new item goes into that category
 		const current = categoryFromUrl(await listCategories(userId), params.category);
 
 		await todos.insertOne({
@@ -76,7 +75,6 @@ export const actions: Actions = {
 
 		await categories.deleteOne({ _id, userId });
 
-		// the tasks stay, they just don't belong to a category any more
 		await todos.updateMany({ userId, categoryId: _id }, { $set: { categoryId: null } });
 
 		redirect(303, '/todos');

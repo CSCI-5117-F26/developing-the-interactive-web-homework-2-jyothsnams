@@ -14,14 +14,11 @@ export type Todo = {
 
 export const todos = db.collection<Todo>('todos');
 
-// ids come in from the URL or a form as plain strings
 export function toObjectId(id: unknown) {
 	if (typeof id !== 'string' || !/^[a-f\d]{24}$/i.test(id)) return null;
 	return new ObjectId(id);
 }
 
-// ObjectIds and Dates can't be sent to the browser as-is.
-// A deleted category simply won't be in the list, so the item shows no category.
 export function toPlain(todo: Todo, categoryList: CategoryInfo[] = []) {
 	const categoryId = todo.categoryId?.toString() ?? null;
 	const category = categoryList.find((c) => c.id === categoryId) ?? null;
@@ -35,7 +32,6 @@ export function toPlain(todo: Todo, categoryList: CategoryInfo[] = []) {
 	};
 }
 
-// userId in the filter means nobody can touch someone else's items
 export async function markDone(userId: string, id: unknown) {
 	const _id = toObjectId(id);
 	if (!_id) return;

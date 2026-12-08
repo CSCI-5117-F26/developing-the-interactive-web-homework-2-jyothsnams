@@ -8,7 +8,6 @@ export const load: PageServerLoad = async ({ params, locals }) => {
 	const _id = toObjectId(params.id);
 	const todo = _id && (await todos.findOne({ _id, userId }));
 
-	// a bad id and someone else's item both look like "not found"
 	if (!todo) error(404, 'Not found');
 
 	const categoryList = await listCategories(userId);
@@ -30,7 +29,6 @@ export const actions: Actions = {
 			return fail(400, { error: "The task can't be empty." });
 		}
 
-		// only accept one of this user's own categories
 		const categoryList = await listCategories(userId);
 		const picked = String(form.get('categoryId') ?? '');
 		const categoryId = categoryList.some((c) => c.id === picked) ? toObjectId(picked) : null;

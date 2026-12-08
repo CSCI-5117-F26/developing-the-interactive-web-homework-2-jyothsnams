@@ -8,7 +8,7 @@
 	<section class="not-found">
 		<p class="code">404</p>
 		<h1>Page Not Found</h1>
-		<p>This page doesn't exist. Try Agian</p>
+		<p>This page doesn't exist. Try Again</p>
 		<a class="pure-button pure-button-primary" href="/todos">Go Back to Tasks</a>
 	</section>
 {/snippet}
